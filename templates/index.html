@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug & Error Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Developer safety tool</p>
+                <h1>Bug <span>&amp;</span> Error Finder</h1>
+                <p>Analyze code for syntax, style, and common error patterns. Code is never executed.</p>
+            </div>
+            <button id="theme-toggle" class="theme-button" type="button" aria-label="Toggle theme">☾</button>
+        </header>
+
+        <section class="workspace">
+            <div class="editor-panel">
+                <div class="panel-toolbar">
+                    <label for="language">Language</label>
+                    <select id="language">
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="sql">SQL</option>
+                        <option value="generic">Generic</option>
+                    </select>
+                </div>
+                <textarea id="code-input" spellcheck="false" aria-label="Code to analyze" placeholder="Paste your code here..."></textarea>
+                <button id="analyze-button" class="analyze-button" type="button">
+                    <span>Analyze code</span>
+                    <span aria-hidden="true">→</span>
+                </button>
+            </div>
+
+            <aside class="results-panel">
+                <div class="results-header">
+                    <h2>Analysis results</h2>
+                    <span id="result-count" class="result-count">0 findings</span>
+                </div>
+                <div id="results" class="results" aria-live="polite">
+                    <div class="empty-state">
+                        <div class="empty-icon">⌁</div>
+                        <h3>Ready to inspect</h3>
+                        <p>Select a language, paste code, and start the analysis.</p>
+                    </div>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

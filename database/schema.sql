@@ -1,0 +1,14 @@
+CREATE DATABASE IF NOT EXISTS bug_finder
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE bug_finder;
+
+CREATE TABLE IF NOT EXISTS analyses (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    language VARCHAR(20) NOT NULL,
+    code_text MEDIUMTEXT NOT NULL,
+    findings_count INT UNSIGNED NOT NULL DEFAULT 0,
+    findings_json JSON NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
